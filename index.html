@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <title>WS Pad</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <header>
+        <h1>WS Pad</h1>
+        <p>WebSocketに接続して事前登録したメッセージを送信できます。</p>
+    </header>
+    <main class="container">
+        <section class="card" id="messages">
+            <h2>登録済みメッセージ</h2>
+            <div class="message-tools inline-group">
+                <button type="button" id="exportButton">エクスポート</button>
+                <button type="button" id="importButton">インポート</button>
+                <input type="file" id="importFile" accept="application/json" hidden>
+            </div>
+            <div id="messagesEmpty" class="muted">まだメッセージが登録されていません。</div>
+            <ul id="messageList"></ul>
+        </section>
+
+        <section class="card" id="compose">
+            <h2>手動送信</h2>
+            <label for="manualMessage">メッセージ本文</label>
+            <textarea id="manualMessage" rows="4" placeholder="任意のメッセージ"></textarea>
+            <button id="manualSend" class="primary">送信</button>
+        </section>
+
+        <section class="card" id="log">
+            <h2>ログ</h2>
+            <div class="log-controls">
+                <button id="clearLog">ログをクリア</button>
+            </div>
+            <ul id="logList"></ul>
+        </section>
+    </main>
+
+    <div class="container">
+        <section class="card" id="connection">
+            <h2>接続設定</h2>
+            <form id="connectionForm">
+                <label for="targetUrl">送信先URL</label>
+                <div class="inline-group">
+                    <input type="url" id="targetUrl" placeholder="ws://localhost:12345" required>
+                    <button type="submit" id="connectButton">接続</button>
+                    <button type="button" id="disconnectButton" disabled>切断</button>
+                </div>
+            </form>
+            <p class="status">状態: <span id="connectionStatus">未接続</span></p>
+        </section>
+        <section class="card" id="register">
+            <h2>メッセージ登録</h2>
+            <form id="registerForm">
+                <label for="messageTitle">タイトル (任意)</label>
+                <input type="text" id="messageTitle" placeholder="挨拶">
+
+                <label for="messageBody">メッセージ (改行区切りで複数登録可能)</label>
+                <textarea id="messageBody" rows="4" placeholder="Hello\nHi\nGood morning"></textarea>
+
+                <div class="inline-group">
+                    <button type="submit" class="primary">登録</button>
+                    <button type="button" id="clearRegisterForm">クリア</button>
+                </div>
+            </form>
+        </section>
+    </div>
+
+    <template id="messageTemplate">
+        <li class="message-item">
+            <div class="message-info">
+                <h3 class="message-title"></h3>
+                <pre class="message-body"></pre>
+            </div>
+            <div class="message-actions">
+                <button class="send">送信</button>
+                <button class="delete">削除</button>
+            </div>
+        </li>
+    </template>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
